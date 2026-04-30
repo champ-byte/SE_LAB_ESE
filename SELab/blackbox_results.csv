@@ -1,0 +1,16 @@
+TestCaseID,Description,Input,ExpectedOutput,ActualOutput,Result
+TC01,Valid input (normal case),"Valid sender/receiver, weight=5kg, service=standard",Shipment created with tracking ID,Shipment created (ID: TRK-D83BB794DE11),PASS
+TC02,Minimum valid weight,Weight = 1kg (min),Shipment created,Shipment created (ID: TRK-E21CA5F08CE6),PASS
+TC03,Maximum valid weight,Weight = 50kg (max),Shipment created,Shipment created (ID: TRK-2506526F62B9),PASS
+TC04,Below minimum weight,Weight = 0kg,Error: Invalid weight,Error: Invalid weight,PASS
+TC05,Above maximum weight,Weight = 51kg,Error: Exceeds weight limit,Error: Exceeds weight limit,PASS
+TC06,Empty sender details,Sender fields empty,Error: Sender required,Error: Sender required,PASS
+TC07,Empty receiver details,Receiver fields empty,Error: Receiver required,Error: Receiver required,PASS
+TC08,Invalid service type,Service = null/invalid,Error: Select valid service,Error: Select service type ⚠ wording differs,PASS
+TC09,Valid express service,Service = express,Shipment created,Shipment created (ID: TRK-5D2355AC5871),PASS
+TC10,Invalid delivery date,Delivery date before booking date,Error: Invalid delivery date,Error: Invalid delivery date,PASS
+TC11,Valid delivery date,Delivery date after booking date,Shipment created,Shipment created (ID: TRK-3FF41187EC5F),PASS
+TC12,Boundary delivery date,Delivery date = booking date,Accepted or defined behavior,Shipment created (ID: TRK-57A4347BECD0),PASS
+TC13,Max package count per agent,Count = max limit,Accepted,Shipment created (ID: TRK-04013AB7C43A),PASS
+TC14,Exceed package count,Count > max limit,Error: Limit exceeded,Error: Limit exceeded,PASS
+TC15,All fields empty,No input provided,Error: Mandatory fields missing,Error: Mandatory fields missing,PASS

@@ -1,0 +1,16 @@
+TestCaseID,Description,Input,ExpectedOutput
+TC01,Valid input (normal case),"Valid sender/receiver, weight=5kg, service=standard",Shipment created with tracking ID
+TC02,Minimum valid weight,Weight = 1kg (min),Shipment created
+TC03,Maximum valid weight,Weight = 50kg (max),Shipment created
+TC04,Below minimum weight,Weight = 0kg,Error: Invalid weight
+TC05,Above maximum weight,Weight = 51kg,Error: Exceeds weight limit
+TC06,Empty sender details,Sender fields empty,Error: Sender required
+TC07,Empty receiver details,Receiver fields empty,Error: Receiver required
+TC08,Invalid service type,Service = null/invalid,Error: Select valid service
+TC09,Valid express service,Service = express,Shipment created
+TC10,Invalid delivery date,Delivery date before booking date,Error: Invalid delivery date
+TC11,Valid delivery date,Delivery date after booking date,Shipment created
+TC12,Boundary delivery date,Delivery date = booking date,Accepted or defined behavior
+TC13,Max package count per agent,Count = max limit,Accepted
+TC14,Exceed package count,Count > max limit,Error: Limit exceeded
+TC15,All fields empty,No input provided,Error: Mandatory fields missing

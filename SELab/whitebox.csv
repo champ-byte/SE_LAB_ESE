@@ -1,0 +1,16 @@
+TestCaseID,Description,Input,Path Covered,ExpectedOutput
+TC01,Valid booking,All valid details,All validations pass → create shipment → generate ID,Shipment created with tracking ID
+TC02,Empty sender name,Sender name empty,Fail at sender validation,Error: Sender required
+TC03,Empty receiver name,Receiver name empty,Fail at receiver validation,Error: Receiver required
+TC04,Invalid weight negative,Weight = -5,Fail at weight validation,Error: Invalid weight
+TC05,Zero weight,Weight = 0,Fail at weight validation,Error: Invalid weight
+TC06,Missing service type,Service = null,Fail at service validation,Error: Select service type
+TC07,Missing dimensions,Dimensions empty,Fail at dimension validation,Error: Invalid dimensions
+TC08,Partial valid input,"Sender valid, receiver missing",Branch: fail receiver validation,Error: Receiver required
+TC09,All fields empty,No input,Fail at first validation,Error: Mandatory fields missing
+TC10,Valid input path coverage,Valid inputs,Execute full flow,Shipment created
+TC11,Tracking ID generation,Valid inputs,Execute ID generation step,Unique tracking ID generated
+TC12,Repeated booking,Same valid input twice,Full flow twice,Two shipments with unique IDs
+TC13,Boundary valid weight,Weight = allowed min,Validation pass,Shipment created
+TC14,Boundary max weight,Weight = allowed max,Validation pass,Shipment created
+TC15,Invalid mixed input,Multiple invalid fields,Multiple validation failures,Error shown
